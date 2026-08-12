@@ -1,0 +1,29 @@
+-- Sharing metadata.  Read by tooling and the manager detail pane; never by
+-- the loader's merge.
+return {
+  summary = "Redesigns the OPTIONS menu with a header tab bar (GAME / GFX / SND / MODS) that groups the engine's flat option list into categories. Rows contributed by other mods land in the MODS tab, sorted alphabetically by label, and a MOD MANAGER row opens the full mod manager from there. A row can opt into a specific tab with an optional `tab` field.",
+  author = "Shane",
+  tags = { "ui", "options", "menu", "tabs" },
+  differences = {
+    changed = {
+      "OPTIONS now opens on a GAME tab (text speed, battle rules, game speed, controls, touch pad) instead of one long flat list",
+      "display settings -- COLORS, TILT, GBC FX, ZOOM, VOID FILL, VIDEO MODE, PERFORMANCE, UI LAYOUT, MAX FPS, FAITHFUL RATIO and mod render-pipeline rows -- live under a GFX tab",
+      "volume and filter settings (MUSIC VOL, SFX VOL, PIKACHU VOL, MUSIC FILTER) live under a SND tab",
+      "rows added by other mods through the ui.options.rows hook are collected in the MODS tab and sorted alphabetically by label, instead of being appended in load order",
+      "pressing Up on the first option row climbs onto the tab bar (the active tab blinks); Left/Right switch tabs, Down or A returns to the list",
+      "value stepping is unchanged: Left/Right step a focused row, A activates or steps it forward, B or START exits with the vanilla exit sound",
+    },
+    added = {
+      "a MOD MANAGER row at the end of the MODS tab opens the full mod manager (the old MODS row behaviour)",
+      "a row may declare `tab = \"game\" | \"gfx\" | \"snd\" | \"mods\" | \"other\"` to route itself to a specific tab; an unrecognised value lands in an auto-appended OTH tab",
+      "the last-visited tab is remembered across opens within a session",
+    },
+    known = {
+      "engine rows the mod does not know by id yet (added by a future engine build) are treated as mod rows and land in the MODS tab",
+      "the OPTIONS submenus (CONTROLS binding list, the mod manager, per-mod option screens) keep their own layouts; only the OPTIONS list itself is tabbed",
+      "Mods manager: Red/Blue/Yellow only (gen 1)",
+    },
+  },
+  credits = {},
+  compat = { engine = ">=0.1.53 <2.0.0", modApi = 2 },
+}

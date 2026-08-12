@@ -1,0 +1,17 @@
+{
+  "id": "tabbed_options",
+  "name": "Tabbed Options",
+  "version": "0.1.0",
+  "api": 2,
+  "entry": "main.lua",
+  "profile": "content",
+  "games": ["gen1"],
+  "category": "UI",
+  "priority": 100,
+  "dependencies": [],
+  "optional_dependencies": [],
+  "conflicts": [],
+  "permissions": ["engine_internals"],
+  "description": "Redesigns the OPTIONS menu with a header tab bar (GAME / GFX / SND / MODS) that groups the engine's option list into categories. Rows contributed by other mods land in the MODS tab, sorted alphabetically by label, and a MOD MANAGER row opens the full mod manager from there. A row can opt into a specific tab with an optional `tab` field.",
+  "github": "ShaneMcGovernIE/tabbed_options"
+}
