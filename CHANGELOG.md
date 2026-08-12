@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.2.0] - 2026-08-12
+
+### Changed
+
+- Every tab's rows are now sorted alphabetically by label -- GAME, GFX,
+  SND, MODS and OTH -- not just the MODS tab.  The order no longer depends
+  on the engine's build order or a mod's load order.
+
 ## [0.1.0] - 2026-08-12
 
 ### Added

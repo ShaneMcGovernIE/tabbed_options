@@ -13,6 +13,16 @@ local run = T.sdk.loadMod("mods/tabbed_options", { data = Data })
 T.eq(#run.errors, 0, "loads clean")
 local bucket = run.loader.exports.tabbed_options.bucket
 
+local function sortedByLabel(rows)
+  local prev = nil
+  for _, r in ipairs(rows) do
+    local label = tostring((r and r.label) or (r and r.id) or ""):lower()
+    if prev and label < prev then return false end
+    prev = label
+  end
+  return true
+end
+
 -- ------- classification (pure)
 
 local rows = {
@@ -42,6 +52,11 @@ T.eq(b.mods[2].id, "zeta", "mods sort alphabetically by label")
 local sawEngineMods
 for _, r in ipairs(b.mods) do if r.id == "mods" then sawEngineMods = true end end
 T.eq(sawEngineMods == nil, true, "the engine MODS row is dropped from buckets")
+T.eq(sortedByLabel(b.game), true, "game bucket sorts alphabetically")
+T.eq(sortedByLabel(b.gfx), true, "gfx bucket sorts alphabetically")
+T.eq(sortedByLabel(b.snd), true, "snd bucket sorts alphabetically")
+T.eq(sortedByLabel(b.mods), true, "mods bucket sorts alphabetically")
+T.eq(sortedByLabel(b.other), true, "other bucket sorts alphabetically")
 
 -- ------- the screen
 
@@ -104,7 +119,10 @@ T.eq(scr.tabs[2].id, "gfx", "second tab is gfx")
 T.eq(scr.tabs[3].id, "snd", "third tab is snd")
 T.eq(scr.tabs[4].id, "mods", "last tab is mods")
 T.eq(scr.tabIndex, 1, "opens on the game tab")
-T.eq(scr.tabs[1].rows[1].id, "textSpeed", "engine rows ride the vanilla order")
+-- every tab's rows are alphabetical by label, not the engine's build order
+T.eq(sortedByLabel(scr.tabs[1].rows), true, "game tab rows are alphabetical")
+T.eq(sortedByLabel(scr.tabs[2].rows), true, "gfx tab rows are alphabetical")
+T.eq(sortedByLabel(scr.tabs[3].rows), true, "snd tab rows are alphabetical")
 local lastMods = scr.tabs[4].rows[#scr.tabs[4].rows]
 T.eq(lastMods.id, "mods", "the mods tab ends in the MOD MANAGER row")
 T.eq(lastMods.label, "MOD MANAGER", "the manager row carries its label")

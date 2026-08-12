@@ -3,11 +3,12 @@
 -- Redesigns the OPTIONS menu with a header tab bar -- GAME / GFX / SND /
 -- MODS -- grouping the engine's flat option list into categories.  Rows
 -- contributed by other mods through the ui.options.rows hook land in the
--- MODS tab, sorted alphabetically by label, and a fixed MOD MANAGER row
--- opens the mod manager from the end of that tab.  A row may declare an
--- optional `tab` field ("game" | "gfx" | "snd" | "mods" | "other") to
--- route itself explicitly; an unrecognised value drops the row into the
--- auto-appended OTH tab.
+-- MODS tab, and every tab's rows are sorted alphabetically by label, so the
+-- order never depends on the engine's build order or a mod's load order.  A
+-- fixed MOD MANAGER row opens the mod manager from the end of the MODS tab.
+-- A row may declare an optional `tab` field
+-- ("game" | "gfx" | "snd" | "mods" | "other") to route itself explicitly;
+-- an unrecognised value drops the row into the auto-appended OTH tab.
 --
 -- The screen is a registry override: screens:register("OptionsMenu", ...)
 -- wins over the builtin and degrades to it if construction throws.  The
@@ -79,7 +80,9 @@ end
 
 -- pure classification of the hooked row list into per-tab buckets.  The
 -- engine's own MODS row (which opens the manager) is dropped here; the
--- screen renders its own MOD MANAGER row at the end of the MODS tab.
+-- screen renders its own MOD MANAGER row at the end of the MODS tab.  Every
+-- tab's rows are sorted alphabetically by label, so the order never depends
+-- on the engine's build order or the hooks' append order.
 function TabbedOptions.bucket(rows)
   local buckets = { game = {}, gfx = {}, snd = {}, mods = {}, other = {} }
   for _, row in ipairs(rows or {}) do
@@ -96,7 +99,9 @@ function TabbedOptions.bucket(rows)
       buckets[tab or "mods"][#buckets[tab or "mods"] + 1] = row
     end
   end
-  table.sort(buckets.mods, byLabel)
+  for _, list in pairs(buckets) do
+    table.sort(list, byLabel)
+  end
   return buckets
 end
 
